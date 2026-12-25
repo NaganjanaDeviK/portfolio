@@ -67,10 +67,8 @@ section:first-child{padding-top:0}
 .hero .thesis{font:500 clamp(22px,3vw,30px)/1.25 var(--display);max-width:30ch;margin:0 0 16px}
 .hero .lede{max-width:60ch;color:var(--muted);font-size:17px}
 .links{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0 32px}
-.btn{display:inline-block;padding:10px 16px;border:1.5px solid var(--ink);border-radius:8px;font-weight:600;font-size:15px;text-decoration:none}
-.btn:hover{background:var(--ink);color:var(--paper)}
-.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
-.btn.primary:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.btn{display:inline-block;padding:10px 16px;border:1.5px solid var(--line);background:#E4E7EC;color:var(--ink);border-radius:8px;font-weight:600;font-size:15px;text-decoration:none;transition:background .15s,border-color .15s}
+.btn:hover{background:#C3C9D3;border-color:#C3C9D3;color:var(--ink)}
 .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 @media (max-width:560px){.stats{grid-template-columns:1fr}.stat .what{min-height:0}}
 .stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 16px 14px}
@@ -85,7 +83,7 @@ section:first-child{padding-top:0}
 .stat .where{font:500 11.5px/1 var(--mono);color:var(--muted);margin:10px 0 0;letter-spacing:.04em}
 
 /* case studies */
-.case{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:28px;margin-bottom:28px}
+.case{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:28px;margin-bottom:20px}
 .case-head{display:flex;align-items:baseline;gap:14px;margin-bottom:6px}
 .case-head h3{font-size:26px}
 .case .sub{color:var(--muted);margin-bottom:20px}
@@ -102,6 +100,28 @@ section:first-child{padding-top:0}
 .fig svg{display:block;width:100%;min-width:620px;height:auto}
 .figcap{font-size:13px;color:var(--muted);margin:0 0 16px}
 .quote{border-left:3px solid var(--accent);padding:2px 0 2px 14px;margin:14px 0;color:var(--ink)}
+
+
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn{background:#2A303B;border-color:#2A303B}:root:not([data-theme="light"]) .btn:hover{background:#3A4250;border-color:#3A4250}}
+:root[data-theme="dark"] .btn{background:#2A303B;border-color:#2A303B}
+:root[data-theme="dark"] .btn:hover{background:#3A4250;border-color:#3A4250}
+/* tiles */
+.case{padding:0;overflow:hidden}
+.case>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 28px}
+.case>summary::-webkit-details-marker{display:none}
+.case>summary::after{content:"+";flex:none;width:32px;height:32px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font:500 20px/1 var(--mono);color:var(--muted)}
+.case[open]>summary::after{content:"\2212"}
+.case>summary:hover::after{border-color:var(--muted);color:var(--ink)}
+.case>summary:hover .t-title{color:var(--accent)}
+.case[open]>summary{border-bottom:1px solid var(--line)}
+.t-main{display:block;min-width:0}
+.t-title{display:block;font:700 24px/1.2 var(--display);letter-spacing:-.01em}
+.t-sub{display:block;font:500 12px/1.4 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+.t-tease{display:block;color:var(--muted);font-size:15px;margin-top:6px;max-width:62ch}
+.case-body{padding:24px 28px 28px}
+.expand{display:flex;gap:10px;margin:0 0 16px}
+.expand button{font:500 13px/1 var(--mono);padding:8px 12px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);cursor:pointer}
+.expand button:hover{border-color:var(--muted)}
 
 /* approach */
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
@@ -144,7 +164,9 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding-top:20px;font-si
   .toc a.on,.toc a:hover{border-color:var(--accent)}
   .toc .group{display:none}
   .toc .role{margin-bottom:12px}
-  .case{padding:20px 16px}
+  .case>summary{padding:18px 16px}
+  .case-body{padding:18px 16px 22px}
+  .t-title{font-size:21px}
   .glance{grid-template-columns:1fr}
   .glance dt{border-bottom:0;padding-bottom:0}
   .sec-head h2{font-size:26px}
@@ -220,9 +242,10 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding-top:20px;font-si
 
 <section id="work">
   <div class="sec-head"><h2>Case studies</h2><span class="label">6 projects</span></div>
-  <article class="case" id="ibm">
-    <div class="case-head"><h3>One process instead of ten</h3></div>
-    <p class="sub">IBM · ServiceNow · flagship project</p>
+  <p class="expand"><button type="button" id="expandAll">Expand all</button><button type="button" id="collapseAll">Collapse all</button></p>
+  <details class="case" id="ibm" open>
+    <summary><span class="t-main"><span class="t-title">One process instead of ten</span><span class="t-sub">IBM · ServiceNow · flagship project</span><span class="t-tease">10 team processes merged into 1 on ServiceNow. Setup time fell from 2–6 months to 1–3 months.</span></span></summary>
+    <div class="case-body">
     <dl class="glance">
       <dt>Role</dt><dd>Product owner, business analyst, scrum master, QA facilitator and content designer. I owned the project end to end.</dd>
       <dt>Problem</dt><dd>Setting up infrastructure for a client involved ten teams. The delivery manager emailed an Excel sheet to each team and tracked status in the same sheet, so many emails were lost. Roles were assigned without discussion, and at handover testing some agreed requirements were incomplete, which delayed sign-off.</dd>
@@ -310,11 +333,12 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding-top:20px;font-si
         </ul>
       </div>
     </div>
-  </article>
+    </div>
+  </details>
 
-  <article class="case" id="ofss">
-    <div class="case-head"><h3>Publishing 200+ documents in 12 hours instead of 250</h3></div>
-    <p class="sub">OFSS · automation of a documentation release</p>
+  <details class="case" id="ofss">
+    <summary><span class="t-main"><span class="t-title">Publishing 200+ documents in 12 hours instead of 250</span><span class="t-sub">OFSS · automation of a documentation release</span><span class="t-tease">Publishing effort cut from about 250 hours to 12, roughly 95% less.</span></span></summary>
+    <div class="case-body">
     <dl class="glance">
       <dt>Role</dt><dd>I designed the process that the script followed. My manager built and ran the script.</dd>
       <dt>Problem</dt><dd>Each release needed more than 200 Word documents converted to watermarked PDFs. Before conversion, every document needed its page alignment and copyright text fixed and its comments deleted. Five of us spent about 10 hours a day each for five days, roughly 250 hours.</dd>
@@ -358,11 +382,12 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding-top:20px;font-si
         <p>Automation only works on predictable input. I made sure the file naming convention and the folder structure were consistent. Before each run I did a sanity check and fixed any inconsistencies.</p>
       </div>
     </div>
-  </article>
+    </div>
+  </details>
 
-  <article class="case" id="ia">
-    <div class="case-head"><h3>Information architecture for product documentation</h3></div>
-    <p class="sub">OFSS · Alcatel-Lucent · IBM · Brillio</p>
+  <details class="case" id="ia">
+    <summary><span class="t-main"><span class="t-title">Information architecture for product documentation</span><span class="t-sub">OFSS · Alcatel-Lucent · IBM · Brillio</span><span class="t-tease">Product documentation that people can find without clicking through many links.</span></span></summary>
+    <div class="case-body">
     <dl class="glance">
       <dt>Role</dt><dd>Author and owner of the user guides, technical documents and knowledge bases that shipped with the product.</dd>
       <dt>Problem</dt><dd>Each project produced a large collection of documents, and users had to find the right one among them.</dd>
@@ -401,11 +426,12 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding-top:20px;font-si
       <li><strong>ServiceNow forms at IBM and Brillio.</strong> I specified field names, attributes, notes, visibility and supporting actions, dependencies on other UI components, and grammar and word usage.</li>
       <li><strong>Brillio, first project.</strong> With delivery managers, architects and developers, I created reusable, project-specific documentation for client-facing teams, from the template through to organizing the files on SharePoint.</li>
     </ul>
-  </article>
+    </div>
+  </details>
 
-  <article class="case" id="dash">
-    <div class="case-head"><h3>Dashboards and asset management</h3></div>
-    <p class="sub">IBM · Tableau, and Brillio · ServiceNow</p>
+  <details class="case" id="dash">
+    <summary><span class="t-main"><span class="t-title">Dashboards and asset management</span><span class="t-sub">IBM · Tableau, and Brillio · ServiceNow</span><span class="t-tease">Tableau performance dashboards at IBM, and a decision table cut from 1,000+ rows to 200+ rules at Brillio.</span></span></summary>
+    <div class="case-body">
 
     <h5>Performance dashboards in Tableau (IBM)</h5>
     <dl class="glance">
@@ -483,11 +509,12 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding-top:20px;font-si
       </div>
     </div>
     <p>I checked the feasibility of my design with Brillio's architects, groomed stories with the developers and QA team, helped QA write test cases, and helped the project manager, delivery manager and scrum master prioritize tasks. I also trained the communication team to create, manage and publish knowledge articles on ServiceNow.</p>
-  </article>
+    </div>
+  </details>
 
-  <article class="case" id="vanllo">
-    <div class="case-head"><h3>Learning design for adult language learners</h3></div>
-    <p class="sub">VANLLO coaching center · Spoken English and Kannada</p>
+  <details class="case" id="vanllo">
+    <summary><span class="t-main"><span class="t-title">Learning design for adult language learners</span><span class="t-sub">VANLLO coaching center · Spoken English and Kannada</span><span class="t-tease">A curriculum and assessments for adult learners, grouped by level and matched to their goals.</span></span></summary>
+    <div class="case-body">
     <dl class="glance">
       <dt>Role</dt><dd>Curriculum and assessment designer, and instructor. This is the project I care about most.</dd>
       <dt>Problem</dt><dd>Learners differ in skill, background and interest, so a single curriculum would suit few of them.</dd>
@@ -517,22 +544,26 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding-top:20px;font-si
         </ol>
       </div>
     </div>
-  </article>
+    </div>
+  </details>
 
-  <article class="case" id="figma">
-    <div class="case-head"><h3>Figma infographics and a training video</h3></div>
-    <p class="sub">Oracle · infographics R&amp;D group</p>
+  <details class="case" id="figma">
+    <summary><span class="t-main"><span class="t-title">Figma infographics and a training video</span><span class="t-sub">Oracle · infographics R&amp;D group</span><span class="t-tease">A step-by-step training video that teaches teams to customize reusable infographics.</span></span></summary>
+    <div class="case-body">
     <dl class="glance">
       <dt>Role</dt><dd>I created a couple of the infographics and made the training video.</dd>
       <dt>Goal</dt><dd>Teach other teams to access the reusable infographics and customize them for their own documents.</dd>
       <dt>Result</dt><dd class="res">Teams got a step-by-step guide to the prerequisites for creating infographics with Figma.</dd>
     </dl>
     <p>The video shows how to open Figma, search for a folder or create one, and open or create an image. I scripted it so it explains the process simply and in order, and chose Camtasia for its professional video features. The video shows the Oracle logo, so I share it privately on request.</p>
-  </article>
+    </div>
+  </details>
 </section>
 
 <section id="approach">
-  <div class="sec-head"><h2>How I design and work</h2><span class="label">Approach</span></div>
+<details class="case">
+    <summary><span class="t-main"><span class="t-title">How I design and work</span><span class="t-tease">Six design principles, and how I work with distributed teams, asynchronous stakeholders and feedback.</span></span></summary>
+    <div class="case-body">
   <p class="prose">A product is easier to adopt when each person sees only what matters for their role, in a form they can use at once.</p>
   <div class="grid2" style="margin-bottom:32px">
     <div class="card"><h3>Simple, yet informative</h3><p>Say what the user needs and nothing more, in plain language and consistent field names.</p></div>
@@ -549,10 +580,14 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding-top:20px;font-si
     <div class="card"><h3>Vetting change requests</h3><p>I ask why a change is needed, what value it adds and whether it is feasible, and go ahead only when the answers are positive.</p></div>
     <div class="card"><h3>Growing on the job</h3><p>At Brillio, a senior developer who was leaving for good told me he was proud to have seen me grow from someone confused about how ServiceNow works to someone who could confidently design processes on it in a short time.</p></div>
   </div>
+    </div>
+</details>
 </section>
 
 <section id="about">
-  <div class="sec-head"><h2>Background and tools</h2><span class="label">About</span></div>
+<details class="case">
+    <summary><span class="t-main"><span class="t-title">Background and tools</span><span class="t-tease">From mathematics editor to technical writer, business analyst and product owner, and the tools I have used.</span></span></summary>
+    <div class="case-body">
   <div class="prose">
     <p>I started with a master's degree in Mathematics and worked as an editor of mathematics textbooks and solution books at MacMillan. There I was introduced to publishing and printing, and I edited research articles related to medical and social awareness. I wanted to use those research and editing skills in software, so I took a technical writing course and became a technical writer for software products in 2008.</p>
     <p>Since then I have created technical documentation, knowledge bases and knowledge websites for civil engineering, banking software, telecommunications, infrastructure, ServiceNow and chatbots, mostly as part of R&amp;D teams. My curiosity about new products, and my wish to make them simple to use, took me into business analysis and knowledge transformation. After a career break I designed the curriculum and assessment for a coaching center, which applies the same approach to learning.</p>
@@ -567,6 +602,8 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding-top:20px;font-si
     <li>ServiceNow <small>IBM, Brillio</small></li>
     <li>Tableau <small>IBM</small></li>
   </ul>
+    </div>
+</details>
 </section>
 
 <section id="evidence">
@@ -586,7 +623,9 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding-top:20px;font-si
 </section>
 
 <section id="appendix">
-  <div class="sec-head"><h2>Appendix: Clinical Kannada</h2><span class="label">Sample</span></div>
+<details class="case">
+    <summary><span class="t-main"><span class="t-title">Appendix: Clinical Kannada</span><span class="t-tease">A 25-class spoken Kannada programme for medical professionals, with a summary and two samples.</span></span></summary>
+    <div class="case-body">
   <p class="prose">A spoken Kannada programme I designed for medical professionals, under my <span class="kn">ಕನ್ನಡ ಕಲಿಯಿರಿ</span> brand. This page shows a summary and two short samples. The full 25-class document is available on request.</p>
   <dl class="glance">
     <dt>Audience</dt><dd>Medical professionals who can read and write basic Kannada but need to speak it with patients.</dd>
@@ -638,6 +677,8 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding-top:20px;font-si
       </tbody>
     </table>
   </div>
+    </div>
+</details>
 </section>
 
 <section id="contact">
@@ -645,7 +686,7 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding-top:20px;font-si
   <p class="prose">Write to me to ask for any of the material above.</p>
   <div class="links">
     <a class="btn primary" href="mailto:anjanak_0677@yahoo.co.in">anjanak_0677@yahoo.co.in</a>
-    <a class="btn" href="https://www.linkedin.com/in/anjanaanju/">linkedin.com/in/anjanaanju</a>
+    <a class="btn" href="https://www.linkedin.com/in/anjanaanju/">LinkedIn</a>
   </div>
   <footer>Illustrations are redrawn with sample data. Names of clients are left out because the work is confidential.</footer>
 </section>
@@ -656,6 +697,19 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding-top:20px;font-si
   var links=[].slice.call(document.querySelectorAll('.toc a'));
   var ids=links.map(function(a){return a.getAttribute('href').slice(1)});
   function mark(id){links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+id)})}
+
+  function openFor(id){
+    var el=document.getElementById(id); if(!el)return;
+    var d=el.tagName==='DETAILS'?el:el.querySelector('details'); 
+    if(d)d.open=true;
+  }
+  links.forEach(function(a){a.addEventListener('click',function(){openFor(a.getAttribute('href').slice(1))})});
+  window.addEventListener('hashchange',function(){openFor(location.hash.slice(1))});
+  if(location.hash)openFor(location.hash.slice(1));
+  var all=function(v){[].forEach.call(document.querySelectorAll('details.case'),function(d){d.open=v})};
+  document.getElementById('expandAll').addEventListener('click',function(){all(true)});
+  document.getElementById('collapseAll').addEventListener('click',function(){all(false)});
+  window.addEventListener('beforeprint',function(){all(true)});
   if(!('IntersectionObserver' in window))return;
   var io=new IntersectionObserver(function(es){
     es.forEach(function(e){if(e.isIntersecting)mark(e.target.id)});
