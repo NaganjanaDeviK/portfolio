@@ -1,722 +1,345 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Naganjana Devi Kummetha portfolio</title>
-<meta name="claude:search" content="A career portfolio of a technical writer and business analyst who designs documentation, knowledge bases and ServiceNow processes. It leads with four before and after results, then six case studies, how she works, tools used and contact links. Laid out like a documentation site with a table of contents, in light and dark themes.">
-<meta name="description" content="Portfolio of a technical writer and business analyst: documentation, information architecture, ServiceNow process design and learning design.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=JetBrains+Mono:wght@500&family=Noto+Sans+Kannada:wght@400;600&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="description" content="Portfolio showcasing product experience, information architecture, business analysis, UX and content design, visualization, and learning experience design.">
+<title>Portfolio | Product Experience, Information Architecture & Business Analysis</title>
 <style>
-/* Layout idea: a documentation site. Sticky table of contents on the left, one readable column on the right, each case study opens with an at-a-glance block like an API reference. */
 :root{
-  --paper:#F5F6F8; --surface:#FFFFFF; --ink:#12151C; --muted:#586070; --line:#D9DDE5;
-  --accent:#C2410C; --accent-tint:rgba(194,65,12,.10);
-  --good:#1A8F4B; --warn:#B87900; --crit:#C62828;
-  --display:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;
-  --body:'Public Sans','Segoe UI',system-ui,sans-serif;
-  --mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
-  color-scheme:light;
+  --navy:#244B70;--blue:#3675A5;--mist:#EAF1F7;--ink:#263746;
+  --muted:#607080;--line:#dce5ec;--white:#fff;--paper:#f8fafc;
 }
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --paper:#0F1218; --surface:#171B23; --ink:#ECEFF4; --muted:#9AA3B2; --line:#2A303B;
-    --accent:#FF7A45; --accent-tint:rgba(255,122,69,.14);
-    --good:#3DBE75; --warn:#E3A92A; --crit:#FF6B6B; color-scheme:dark;
-  }
-}
-:root[data-theme="dark"]{
-  --paper:#0F1218; --surface:#171B23; --ink:#ECEFF4; --muted:#9AA3B2; --line:#2A303B;
-  --accent:#FF7A45; --accent-tint:rgba(255,122,69,.14);
-  --good:#3DBE75; --warn:#E3A92A; --crit:#FF6B6B; color-scheme:dark;
-}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:24px}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.6 var(--body);-webkit-font-smoothing:antialiased}
-a{color:var(--ink);text-decoration-color:var(--accent);text-underline-offset:3px;text-decoration-thickness:2px}
-a:hover{color:var(--accent)}
-a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
-h1,h2,h3{font-family:var(--display);line-height:1.12;margin:0;text-wrap:balance;letter-spacing:-.01em}
-p{margin:0 0 12px}
-ul,ol{margin:0 0 12px;padding-left:22px}
-li{margin:0 0 6px}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.label{font:500 12px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-.shell{display:grid;grid-template-columns:232px minmax(0,1fr);gap:48px;max-width:1120px;margin:0 auto;padding:0 24px}
-.toc{position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto;padding:32px 0}
-.toc .name{font:700 17px/1.2 var(--display);margin-bottom:4px}
-.toc .role{font-size:13px;color:var(--muted);margin-bottom:24px}
-.toc ol{list-style:none;padding:0;margin:0 0 20px}
-.toc li{margin:0}
-.toc a{display:block;padding:5px 0 5px 12px;border-left:2px solid var(--line);font-size:14px;color:var(--muted);text-decoration:none}
-.toc a:hover,.toc a.on{color:var(--ink);border-left-color:var(--accent)}
-.toc .group{margin:18px 0 6px}
-main{padding:32px 0 72px;min-width:0}
-section{padding-top:56px}
-section:first-child{padding-top:0}
-.sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid var(--line)}
-.sec-head h2{font-size:30px}
-.sec-head .label{white-space:nowrap}
-.prose{max-width:66ch}
-
-/* hero */
-.hero h1{font-size:clamp(40px,6vw,64px);font-weight:700;margin:12px 0 16px}
-.hero .thesis{font:500 clamp(22px,3vw,30px)/1.25 var(--display);max-width:30ch;margin:0 0 16px}
-.hero .lede{max-width:60ch;color:var(--muted);font-size:17px}
-.links{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0 32px}
-.btn{display:inline-block;padding:10px 16px;border:1.5px solid var(--line);background:#E4E7EC;color:var(--ink);border-radius:8px;font-weight:600;font-size:15px;text-decoration:none;transition:background .15s,border-color .15s}
-.btn:hover{background:#C3C9D3;border-color:#C3C9D3;color:var(--ink)}
-.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-@media (max-width:560px){.stats{grid-template-columns:1fr}.stat .what{min-height:0}}
-.stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 16px 14px}
-.stat .what{font-size:14px;color:var(--muted);margin:0 0 10px;min-height:44px}
-.stat .nums{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;font-family:var(--display);margin:0 0 12px}
-.stat .was{font-size:18px;color:var(--muted);text-decoration:line-through;text-decoration-thickness:1.5px}
-.stat .now{font-size:34px;font-weight:700;color:var(--accent);line-height:1}
-.track{position:relative;height:6px;background:var(--line);border-radius:3px;margin-bottom:6px;overflow:hidden}
-.track i{position:absolute;top:0;bottom:0;left:var(--l,0);width:var(--w);border-radius:3px}
-.track .b{background:var(--muted)}
-.track .a{background:var(--accent)}
-.stat .where{font:500 11.5px/1 var(--mono);color:var(--muted);margin:10px 0 0;letter-spacing:.04em}
-
-/* case studies */
-.case{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:28px;margin-bottom:20px}
-.case-head{display:flex;align-items:baseline;gap:14px;margin-bottom:6px}
-.case-head h3{font-size:26px}
-.case .sub{color:var(--muted);margin-bottom:20px}
-.glance{display:grid;grid-template-columns:120px 1fr;gap:0;margin:0 0 24px;border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.glance dt,.glance dd{margin:0;padding:10px 14px;border-bottom:1px solid var(--line)}
-.glance dt{font:500 11.5px/1.6 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);background:var(--paper)}
-.glance dd{font-size:15px}
-.glance dt:last-of-type,.glance dd:last-of-type{border-bottom:0}
-.glance dd.res{font-weight:600}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px 32px}
-.case h4{font:500 12px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin:18px 0 10px}
-.case h5{font:600 18px/1.2 var(--display);margin:28px 0 10px}
-.fig{margin:24px 0 8px;border:1px solid var(--line);border-radius:8px;background:var(--paper);overflow-x:auto}
-.fig svg{display:block;width:100%;min-width:620px;height:auto}
-.figcap{font-size:13px;color:var(--muted);margin:0 0 16px}
-.quote{border-left:3px solid var(--accent);padding:2px 0 2px 14px;margin:14px 0;color:var(--ink)}
-
-
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn{background:#2A303B;border-color:#2A303B}:root:not([data-theme="light"]) .btn:hover{background:#3A4250;border-color:#3A4250}}
-:root[data-theme="dark"] .btn{background:#2A303B;border-color:#2A303B}
-:root[data-theme="dark"] .btn:hover{background:#3A4250;border-color:#3A4250}
-/* tiles */
-.case{padding:0;overflow:hidden}
-.case>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 28px}
-.case>summary::-webkit-details-marker{display:none}
-.case>summary::after{content:"+";flex:none;width:32px;height:32px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font:500 20px/1 var(--mono);color:var(--muted)}
-.case[open]>summary::after{content:"\2212"}
-.case>summary:hover::after{border-color:var(--muted);color:var(--ink)}
-.case>summary:hover .t-title{color:var(--accent)}
-.case[open]>summary{border-bottom:1px solid var(--line)}
-.t-main{display:block;min-width:0}
-.t-title{display:block;font:700 24px/1.2 var(--display);letter-spacing:-.01em}
-.t-sub{display:block;font:500 12px/1.4 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-top:6px}
-.t-tease{display:block;color:var(--muted);font-size:15px;margin-top:6px;max-width:62ch}
-.case-body{padding:24px 28px 28px}
-.expand{display:flex;gap:10px;margin:0 0 16px}
-.expand button{font:500 13px/1 var(--mono);padding:8px 12px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);cursor:pointer}
-.expand button:hover{border-color:var(--muted)}
-
-/* approach */
-.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px}
-.card h3{font-size:18px;margin-bottom:6px}
-.card p{margin:0;font-size:15px;color:var(--muted)}
-.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
-.chips li{margin:0;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-size:14px}
-.chips small{color:var(--muted);font-size:12.5px}
-table{width:100%;border-collapse:collapse;font-size:15px;background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:hidden}
-th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font:500 11.5px/1.4 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);background:var(--paper)}
-tr:last-child td{border-bottom:0}
-.tablewrap{overflow-x:auto;margin-bottom:8px}
-.sub-h{font-size:20px;margin:32px 0 12px}
-.kn{font-family:'Noto Sans Kannada','Nirmala UI','Tunga','Noto Sans',sans-serif;font-size:1.05em}
-footer{border-top:1px solid var(--line);margin-top:56px;padding-top:20px;font-size:13px;color:var(--muted)}
-
-/* svg */
-.sv-edge{fill:none;stroke:var(--muted);stroke-width:1.25}
-.sv-acc{fill:var(--accent-tint);stroke:var(--accent);stroke-width:2}
-.sv-t{fill:var(--ink);font:400 13px var(--body)}
-.sv-s{fill:var(--ink);font:400 11.5px var(--body)}
-.sv-b{font-weight:600}
-.sv-q{fill:var(--muted);font:400 11.5px var(--body)}
-.sv-title{fill:var(--ink);font:700 15px var(--display)}
-.sv-arrow{fill:none;stroke:var(--muted);stroke-width:1.25}
-.sv-head{fill:var(--muted)}
-.cg{fill:var(--good);fill-opacity:.3;stroke:var(--good);stroke-width:1.25}
-.cw{fill:var(--warn);fill-opacity:.3;stroke:var(--warn);stroke-width:1.25}
-.cc{fill:var(--crit);fill-opacity:.3;stroke:var(--crit);stroke-width:1.25}
-.bar{fill:var(--accent-tint);stroke:var(--accent);stroke-width:1.25}
-
-@media (max-width:900px){
-  .shell{grid-template-columns:1fr;gap:0;padding:0 16px}
-  .toc{position:static;max-height:none;padding:20px 0 0}
-  .toc ol{display:flex;gap:8px;overflow-x:auto;margin-bottom:8px;padding-bottom:6px}
-  .toc li{flex:none}
-  .toc a{border:1px solid var(--line);border-radius:999px;padding:6px 12px;white-space:nowrap}
-  .toc a.on,.toc a:hover{border-color:var(--accent)}
-  .toc .group{display:none}
-  .toc .role{margin-bottom:12px}
-  .case>summary{padding:18px 16px}
-  .case-body{padding:18px 16px 22px}
-  .t-title{font-size:21px}
-  .glance{grid-template-columns:1fr}
-  .glance dt{border-bottom:0;padding-bottom:0}
-  .sec-head h2{font-size:26px}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--white);color:var(--ink);font:16px/1.7 Inter,"Segoe UI",Arial,sans-serif}
+a{color:var(--blue)}
+header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{max-width:1120px;margin:auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{font-weight:800;letter-spacing:.12em;color:var(--navy);font-size:.9rem}
+.navlinks{display:flex;flex-wrap:wrap;gap:18px}
+.nav a{text-decoration:none;color:var(--ink);font-size:.88rem}
+.nav a:hover{color:var(--blue)}
+main{max-width:1120px;margin:auto;padding:0 24px}
+.hero{padding:88px 0 78px;display:grid;grid-template-columns:1.45fr .75fr;gap:48px;align-items:center}
+.eyebrow{font-size:.75rem;font-weight:750;letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}
+h1{font-size:clamp(2.6rem,5.5vw,4.8rem);line-height:1.06;letter-spacing:-.045em;color:var(--navy);margin:16px 0 22px;max-width:780px}
+h2{font-size:clamp(1.8rem,3vw,2.5rem);line-height:1.2;color:var(--navy);letter-spacing:-.025em;margin:8px 0 16px}
+h3{color:var(--navy);line-height:1.3;margin:0 0 10px}
+p{margin:0 0 15px}
+.lead{font-size:1.15rem;color:#506273;max-width:760px}
+.panel{background:var(--mist);padding:28px;border-radius:18px}
+.panel strong{color:var(--navy)}
+.btn{display:inline-block;text-decoration:none;font-weight:650;padding:11px 18px;border-radius:8px;margin:12px 8px 0 0}
+.primary{background:var(--navy);color:#fff}
+.secondary{border:1px solid #b9cbd9;color:var(--navy)}
+section{padding:68px 0;border-top:1px solid #e8edf2}
+.head{max-width:780px;margin-bottom:30px}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:38px}
+.note{background:var(--mist);padding:22px;border-radius:12px;margin-top:18px}
+.timeline{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:22px}
+.timeline-item{border-left:3px solid #a8c1d5;padding:8px 14px;background:var(--paper)}
+.timeline-item b{display:block;color:var(--navy)}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+details.tile{border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden}
+details.tile[open]{border-color:#a9c2d5;box-shadow:0 8px 24px rgba(36,75,112,.07)}
+summary{list-style:none;cursor:pointer;padding:22px 24px;display:flex;align-items:flex-start;justify-content:space-between;gap:18px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font-size:1.5rem;color:var(--blue);line-height:1}
+details[open] summary:after{content:"−"}
+.tile-num{font-size:.73rem;letter-spacing:.12em;font-weight:750;color:var(--blue);display:block;margin-bottom:5px}
+.tile-title{font-size:1.13rem;font-weight:750;color:var(--navy);display:block}
+.tile-sub{display:block;color:var(--muted);font-size:.9rem;margin-top:5px}
+.tile-body{padding:0 24px 25px;border-top:1px solid #edf1f4}
+.case{padding-top:22px}
+.case+.case{border-top:1px solid var(--line);margin-top:26px}
+.case-kicker{font-size:.75rem;text-transform:uppercase;letter-spacing:.12em;font-weight:750;color:var(--blue);margin-bottom:6px}
+.case h3{font-size:1.35rem}
+.case h4{color:var(--navy);margin:20px 0 7px;font-size:1rem}
+ul{padding-left:21px;margin:8px 0 16px}
+li{padding-left:3px;margin:5px 0}
+.metric{display:inline-block;background:var(--mist);color:var(--navy);padding:4px 9px;border-radius:6px;font-weight:700}
+.quote{font-size:1.5rem;line-height:1.45;color:var(--navy);font-weight:750;border-left:4px solid var(--blue);padding:8px 0 8px 20px;margin:24px 0}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.tag{background:var(--paper);border:1px solid var(--line);border-radius:30px;padding:5px 11px;font-size:.82rem;color:#526779}
+.philosophy-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+footer{margin-top:20px;background:var(--navy);color:#eaf1f7;padding:34px 24px}
+.footer-inner{max-width:1120px;margin:auto;display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap}
+footer a{color:#fff}
+.small{font-size:.88rem;color:var(--muted)}
+@media(max-width:760px){
+ .hero,.about-grid,.philosophy-grid{grid-template-columns:1fr}
+ .hero{padding:58px 0;gap:28px}
+ .tiles,.timeline{grid-template-columns:1fr}
+ .nav{align-items:flex-start;flex-direction:column}
+ .navlinks{gap:10px 15px}
+ section{padding:52px 0}
+}
+@media print{
+ header{position:static}.tiles{display:block}details.tile{break-inside:avoid;margin-bottom:12px}
+ details.tile>*{display:block!important}summary:after{display:none}
 }
 </style>
 </head>
 <body>
-<div class="shell">
-<nav class="toc" aria-label="Contents">
-  <p class="name">Naganjana Devi Kummetha</p>
-  <p class="role">Documentation, information architecture and learning design</p>
-  <p class="label group">Work</p>
-  <ol>
-    <li><a href="#top">Highlights</a></li>
-    <li><a href="#ibm">1 One process instead of ten</a></li>
-    <li><a href="#ofss">2 Publishing in 12 hours</a></li>
-    <li><a href="#ia">3 Documentation architecture</a></li>
-    <li><a href="#dash">4 Dashboards and asset management</a></li>
-    <li><a href="#vanllo">5 Learning design</a></li>
-    <li><a href="#figma">6 Figma infographics</a></li>
-    <li><a href="#appendix">Appendix: Clinical Kannada</a></li>
-  </ol>
-  <p class="label group">About</p>
-  <ol>
-    <li><a href="#approach">How I design and work</a></li>
-    <li><a href="#about">Background and tools</a></li>
-    <li><a href="#evidence">Evidence</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ol>
-</nav>
-
+<header>
+ <nav class="nav" aria-label="Main navigation">
+  <div class="brand">PORTFOLIO</div>
+  <div class="navlinks">
+   <a href="#home">Home</a><a href="#about">About</a><a href="#work">Selected work</a><a href="#philosophy">Philosophy</a><a href="#contact">Contact</a>
+  </div>
+ </nav>
+</header>
 <main>
-<section id="top" class="hero">
-  <p class="label">Portfolio</p>
-  <h1>Naganjana Devi Kummetha</h1>
-  <p class="thesis">I turn sprawling documents and processes into products and deliverables people can find, follow and finish.</p>
-  <p class="lede">Technical writer, business analyst and product owner on ServiceNow, banking, telecom and infrastructure products. I work remotely with teams across time zones.</p>
-  <div class="links">
-    <a class="btn primary" href="mailto:anjanak_0677@yahoo.co.in">anjanak_0677@yahoo.co.in</a>
-    <a class="btn" href="https://www.linkedin.com/in/anjanaanju/">LinkedIn</a>
-  </div>
-  <div class="stats">
-    <div class="stat">
-      <p class="what">Publishing 200+ documents as PDFs</p>
-      <p class="nums"><span class="was"><span class="sr">from </span>250 h</span><span class="now"><span class="sr">to </span>12 h</span></p>
-      <div class="track" aria-hidden="true"><i class="b" style="--w:100%"></i></div>
-      <div class="track" aria-hidden="true"><i class="a" style="--w:4.8%"></i></div>
-      <p class="where">OFSS · AUTOMATION</p>
-    </div>
-    <div class="stat">
-      <p class="what">Team processes merged into one on ServiceNow</p>
-      <p class="nums"><span class="was"><span class="sr">from </span>10</span><span class="now"><span class="sr">to </span>1</span></p>
-      <div class="track" aria-hidden="true"><i class="b" style="--w:100%"></i></div>
-      <div class="track" aria-hidden="true"><i class="a" style="--w:10%"></i></div>
-      <p class="where">IBM · PROCESS DESIGN</p>
-    </div>
-    <div class="stat">
-      <p class="what">Infrastructure setup time, depending on components</p>
-      <p class="nums"><span class="was"><span class="sr">from </span>2–6 mo</span><span class="now"><span class="sr">to </span>1–3 mo</span></p>
-      <div class="track" aria-hidden="true"><i class="b" style="--l:33.3%;--w:66.7%"></i></div>
-      <div class="track" aria-hidden="true"><i class="a" style="--l:16.7%;--w:33.3%"></i></div>
-      <p class="where">IBM · PROCESS DESIGN</p>
-    </div>
-    <div class="stat">
-      <p class="what">Decision table rows cut to rules</p>
-      <p class="nums"><span class="was"><span class="sr">from </span>1,000+</span><span class="now"><span class="sr">to </span>200+</span></p>
-      <div class="track" aria-hidden="true"><i class="b" style="--w:100%"></i></div>
-      <div class="track" aria-hidden="true"><i class="a" style="--w:20%"></i></div>
-      <p class="where">BRILLIO · BEYOND MY ROLE</p>
-    </div>
-  </div>
-</section>
-
-<section id="work">
-  <div class="sec-head"><h2>Case studies</h2><span class="label">6 projects</span></div>
-  <p class="expand"><button type="button" id="expandAll">Expand all</button><button type="button" id="collapseAll">Collapse all</button></p>
-  <details class="case" id="ibm" open>
-    <summary><span class="t-main"><span class="t-title">One process instead of ten</span><span class="t-sub">IBM · ServiceNow · flagship project</span><span class="t-tease">10 team processes merged into 1 on ServiceNow. Setup time fell from 2–6 months to 1–3 months.</span></span></summary>
-    <div class="case-body">
-    <dl class="glance">
-      <dt>Role</dt><dd>Product owner, business analyst, scrum master, QA facilitator and content designer. I owned the project end to end.</dd>
-      <dt>Problem</dt><dd>Setting up infrastructure for a client involved ten teams. The delivery manager emailed an Excel sheet to each team and tracked status in the same sheet, so many emails were lost. Roles were assigned without discussion, and at handover testing some agreed requirements were incomplete, which delayed sign-off.</dd>
-      <dt>Result</dt><dd class="res">Setup took one to three months instead of two to six, depending on the number of components.</dd>
-    </dl>
-    <div class="fig" role="img" aria-label="The as-is process in six steps. One: the delivery manager gets the project details by email or statement of work. Two: the details go into Excel and the teams for each task are listed. Three: the Excel sheet is emailed to each team. Four: status is tracked in the same sheet and emailed after each milestone, and many emails get lost. Five: roles are assigned without discussion. Six: the handover test finds incomplete requirements and sign-off is delayed.">
-      <svg viewBox="0 0 760 300" aria-hidden="true">
-        <defs><marker id="arw2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="sv-head"/></marker></defs>
-        <text class="sv-title" x="24" y="30">Before: setup work moved by email and Excel, and gaps showed at handover</text>
-        <rect class="sv-edge" x="24" y="48" width="220" height="72" rx="8"/>
-        <text class="sv-t sv-b" x="36" y="70">1 Project signed</text><text class="sv-s" x="36" y="88">The delivery manager gets the</text><text class="sv-s" x="36" y="104">details by email or SOW</text>
-        <rect class="sv-edge" x="270" y="48" width="220" height="72" rx="8"/>
-        <text class="sv-t sv-b" x="282" y="70">2 Details go into Excel</text><text class="sv-s" x="282" y="88">The delivery manager lists the</text><text class="sv-s" x="282" y="104">teams for each task</text>
-        <rect class="sv-edge" x="516" y="48" width="220" height="72" rx="8"/>
-        <text class="sv-t sv-b" x="528" y="70">3 Excel sent to each team</text><text class="sv-s" x="528" y="88">Each team completes its</text><text class="sv-s" x="528" y="104">tasks from the sheet</text>
-        <text class="sv-q" x="24" y="140">Teams: Data center, Server setup, Netcool, SolarWinds, Security and compliance,</text>
-        <text class="sv-q" x="24" y="156">ServiceNow, Support, PM and delivery.</text>
-        <rect class="sv-acc" x="516" y="176" width="220" height="72" rx="8"/>
-        <text class="sv-t sv-b" x="528" y="198">4 Status tracked in Excel</text><text class="sv-s" x="528" y="216">Emailed after each milestone;</text><text class="sv-s" x="528" y="232">many emails get lost</text>
-        <rect class="sv-acc" x="270" y="176" width="220" height="72" rx="8"/>
-        <text class="sv-t sv-b" x="282" y="198">5 Roles assigned</text><text class="sv-s" x="282" y="216">Responsibilities set without</text><text class="sv-s" x="282" y="232">any discussion</text>
-        <rect class="sv-acc" x="24" y="176" width="220" height="72" rx="8"/>
-        <text class="sv-t sv-b" x="36" y="198">6 Handover test</text><text class="sv-s" x="36" y="216">Some agreed requirements were</text><text class="sv-s" x="36" y="232">incomplete; sign-off delayed</text>
-        <g class="sv-arrow"><path d="M244 84H270" marker-end="url(#arw2)"/><path d="M490 84H516" marker-end="url(#arw2)"/><path d="M626 120V176" marker-end="url(#arw2)"/><path d="M516 212H490" marker-end="url(#arw2)"/><path d="M270 212H244" marker-end="url(#arw2)"/></g>
-        <rect class="sv-acc" x="24" y="268" width="14" height="14" rx="3"/>
-        <text class="sv-q" x="46" y="279">Where work stalled or information was lost</text>
-      </svg>
-    </div>
-    <p class="figcap">The process I found at IBM before the redesign, redrawn without client details.</p>
-    <div class="fig" role="img" aria-label="Before: ten teams with ten separate processes tracked by email. After: one end-to-end process in ServiceNow with forms, role-based dashboards and a knowledge base, and the CMDB as the single source of truth.">
-      <svg viewBox="0 0 760 244" aria-hidden="true">
-        <defs><marker id="arw1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="sv-head"/></marker></defs>
-        <text class="sv-title" x="24" y="34">Ten team processes became one process tracked in ServiceNow</text>
-        <rect class="sv-edge" x="24" y="60" width="300" height="160" rx="8"/>
-        <text class="sv-t sv-b" x="40" y="84">Before: ten teams, ten processes</text>
-        <g class="sv-edge">
-          <rect x="60" y="100" width="36" height="36" rx="6"/><rect x="108" y="100" width="36" height="36" rx="6"/><rect x="156" y="100" width="36" height="36" rx="6"/><rect x="204" y="100" width="36" height="36" rx="6"/><rect x="252" y="100" width="36" height="36" rx="6"/>
-          <rect x="60" y="148" width="36" height="36" rx="6"/><rect x="108" y="148" width="36" height="36" rx="6"/><rect x="156" y="148" width="36" height="36" rx="6"/><rect x="204" y="148" width="36" height="36" rx="6"/><rect x="252" y="148" width="36" height="36" rx="6"/>
-        </g>
-        <text class="sv-q" x="40" y="206">Each team tracked its work by email</text>
-        <path class="sv-arrow" d="M324 140H376" marker-end="url(#arw1)"/>
-        <text class="sv-q" x="350" y="128" text-anchor="middle">merged</text>
-        <rect class="sv-acc" x="376" y="60" width="360" height="160" rx="8"/>
-        <text class="sv-t sv-b" x="392" y="84">After: one process in ServiceNow</text>
-        <rect class="sv-edge" x="392" y="96" width="328" height="56" rx="8"/>
-        <text class="sv-t sv-b" x="556" y="119" text-anchor="middle">One end-to-end process</text>
-        <text class="sv-q" x="556" y="138" text-anchor="middle">The CMDB is the single source of truth</text>
-        <rect class="sv-edge" x="392" y="164" width="100" height="42" rx="8"/><rect class="sv-edge" x="506" y="164" width="100" height="42" rx="8"/><rect class="sv-edge" x="620" y="164" width="100" height="42" rx="8"/>
-        <text class="sv-s" x="442" y="181" text-anchor="middle">ServiceNow</text><text class="sv-s" x="442" y="197" text-anchor="middle">forms</text>
-        <text class="sv-s" x="556" y="181" text-anchor="middle">Role-based</text><text class="sv-s" x="556" y="197" text-anchor="middle">dashboards</text>
-        <text class="sv-s" x="670" y="181" text-anchor="middle">Knowledge</text><text class="sv-s" x="670" y="197" text-anchor="middle">base</text>
-      </svg>
-    </div>
-    <p class="figcap">Simplified illustration. Employer documents are confidential.</p>
-    <div class="cols">
-      <div>
-        <h4>What I did</h4>
-        <ol>
-          <li>Interviewed each team on its own and documented its as-is process.</li>
-          <li>Found the stages where the processes could connect, and designed one process that brings in the right teams at each stage.</li>
-          <li>Reviewed the final process with all the teams before anything was built.</li>
-          <li>Created a RACI document so roles and responsibilities were agreed instead of assigned without discussion.</li>
-          <li>Designed the request forms on the ServiceNow portal: field names, which fields show, and help text.</li>
-          <li>Wrote user stories with acceptance criteria, groomed them with the development and QA teams, and wrote test cases.</li>
-          <li>Planned and ran user acceptance testing.</li>
-          <li>Designed and created the knowledge base: a standard template, a structure that makes articles easy to find, and the content, written in Markdown on GitHub and maintained on ServiceNow.</li>
-          <li>Made the ServiceNow CMDB the single source of truth for the configuration item list, and checked the data every day.</li>
-        </ol>
-      </div>
-      <div>
-        <h4>Decisions and why</h4>
-        <ul>
-          <li><strong>Agree the process before building.</strong> One process, reviewed by all ten teams, meant developers did not rework the forms.</li>
-          <li><strong>Make the CMDB the single source of truth.</strong> Information stopped depending on email threads.</li>
-          <li><strong>Set out roles in a RACI document.</strong> Responsibilities were written down instead of assigned without discussion.</li>
-          <li><strong>Prioritize user stories by criticality.</strong> The critical and priority stories were delivered first.</li>
-          <li><strong>Standardize knowledge articles.</strong> One template and one structure made them predictable and easy to find.</li>
-        </ul>
-        <h4>Results</h4>
-        <ul>
-          <li>Error-free tracking of the process at every stage.</li>
-          <li>Key attributes update in ServiceNow in near real time.</li>
-          <li>Each user sees task status relevant to their role on a single dashboard.</li>
-          <li>Little to no manual work to assign, track and update tasks.</li>
-        </ul>
-      </div>
-    </div>
-    </div>
-  </details>
-
-  <details class="case" id="ofss">
-    <summary><span class="t-main"><span class="t-title">Publishing 200+ documents in 12 hours instead of 250</span><span class="t-sub">OFSS · automation of a documentation release</span><span class="t-tease">Publishing effort cut from about 250 hours to 12, roughly 95% less.</span></span></summary>
-    <div class="case-body">
-    <dl class="glance">
-      <dt>Role</dt><dd>I designed the process that the script followed. My manager built and ran the script.</dd>
-      <dt>Problem</dt><dd>Each release needed more than 200 Word documents converted to watermarked PDFs. Before conversion, every document needed its page alignment and copyright text fixed and its comments deleted. Five of us spent about 10 hours a day each for five days, roughly 250 hours.</dd>
-      <dt>Result</dt><dd class="res">About 12 hours instead of about 250, roughly 95% less effort.</dd>
-    </dl>
-    <div class="fig" role="img" aria-label="Seven publishing stages. Checked by hand: one, check that all documents are uploaded to the shared folder; two, check file and folder naming; three, check that tracked changes are accepted and off and comments are closed and deleted. Automated by script: four, update copyright text; five, align pages; six, insert the watermark; seven, publish as PDF.">
-      <svg viewBox="0 0 760 304" aria-hidden="true">
-        <defs><marker id="arw3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="sv-head"/></marker></defs>
-        <text class="sv-title" x="24" y="30">Seven stages: three checked by hand, four run by script</text>
-        <text class="sv-q" x="24" y="56">Checked by hand, after the team confirms the documents are ready</text>
-        <rect class="sv-edge" x="24" y="68" width="220" height="72" rx="8"/>
-        <text class="sv-t sv-b" x="36" y="90">1 Check uploads</text><text class="sv-s" x="36" y="108">All documents are in the</text><text class="sv-s" x="36" y="124">shared folder</text>
-        <rect class="sv-edge" x="270" y="68" width="220" height="72" rx="8"/>
-        <text class="sv-t sv-b" x="282" y="90">2 Check naming</text><text class="sv-s" x="282" y="108">Files and folders follow the</text><text class="sv-s" x="282" y="124">agreed naming convention</text>
-        <rect class="sv-edge" x="516" y="68" width="220" height="72" rx="8"/>
-        <text class="sv-t sv-b" x="528" y="90">3 Check tracked changes</text><text class="sv-s" x="528" y="108">Changes accepted and off;</text><text class="sv-s" x="528" y="124">comments closed and deleted</text>
-        <text class="sv-q" x="736" y="184" text-anchor="end">Automated by script, run by my manager</text>
-        <rect class="sv-acc" x="24" y="196" width="160" height="84" rx="8"/>
-        <text class="sv-t sv-b" x="36" y="218">4 Copyright</text><text class="sv-s" x="36" y="236">Copyright text is</text><text class="sv-s" x="36" y="252">updated correctly</text>
-        <rect class="sv-acc" x="208" y="196" width="160" height="84" rx="8"/>
-        <text class="sv-t sv-b" x="220" y="218">5 Page alignment</text><text class="sv-s" x="220" y="236">Every document uses</text><text class="sv-s" x="220" y="252">the same alignment</text>
-        <rect class="sv-acc" x="392" y="196" width="160" height="84" rx="8"/>
-        <text class="sv-t sv-b" x="404" y="218">6 Watermark</text><text class="sv-s" x="404" y="236">A watermark is</text><text class="sv-s" x="404" y="252">inserted</text>
-        <rect class="sv-acc" x="576" y="196" width="160" height="84" rx="8"/>
-        <text class="sv-t sv-b" x="588" y="218">7 Publish</text><text class="sv-s" x="588" y="236">Documents are</text><text class="sv-s" x="588" y="252">published as PDF</text>
-        <g class="sv-arrow"><path d="M244 104H270" marker-end="url(#arw3)"/><path d="M490 104H516" marker-end="url(#arw3)"/><path d="M626 140V160H104V196" marker-end="url(#arw3)"/><path d="M184 238H208" marker-end="url(#arw3)"/><path d="M368 238H392" marker-end="url(#arw3)"/><path d="M552 238H576" marker-end="url(#arw3)"/></g>
-      </svg>
-    </div>
-    <p class="figcap">The publishing process I defined at OFSS, drawn without company details.</p>
-    <div class="cols">
-      <div>
-        <h4>How it worked</h4>
-        <ol>
-          <li>I defined the seven stages and the order in which they run, and which of them could be automated.</li>
-          <li>Stages 1 to 3 stayed manual. After my team members confirmed the documents were ready, I did these checks myself.</li>
-          <li>Stages 4 to 7 were automated. My manager ran the script, which updated the copyright text, aligned the pages, inserted the watermark and published the PDFs.</li>
-        </ol>
-      </div>
-      <div>
-        <h4>What made it work</h4>
-        <p>Automation only works on predictable input. I made sure the file naming convention and the folder structure were consistent. Before each run I did a sanity check and fixed any inconsistencies.</p>
-      </div>
-    </div>
-    </div>
-  </details>
-
-  <details class="case" id="ia">
-    <summary><span class="t-main"><span class="t-title">Information architecture for product documentation</span><span class="t-sub">OFSS · Alcatel-Lucent · IBM · Brillio</span><span class="t-tease">Product documentation that people can find without clicking through many links.</span></span></summary>
-    <div class="case-body">
-    <dl class="glance">
-      <dt>Role</dt><dd>Author and owner of the user guides, technical documents and knowledge bases that shipped with the product.</dd>
-      <dt>Problem</dt><dd>Each project produced a large collection of documents, and users had to find the right one among them.</dd>
-      <dt>Result</dt><dd class="res">Less effort to find the right document, and no more clicking through many links.</dd>
-    </dl>
-    <div class="cols">
-      <div>
-        <h4>What I did</h4>
-        <ol>
-          <li>Created one standard template and used it across all the documents.</li>
-          <li>Grouped the documents by topic and by the persona who needs them.</li>
-          <li>Built a master sheet with structured links to every document, and linked related documents to each other.</li>
-          <li>Arranged the documents to match the product hierarchy.</li>
-          <li>Added process-flow illustrations and short training videos where they helped, all reachable from the master sheet.</li>
-          <li>Set role-based access, so people could open only the documents suited to their role, which protected confidential material.</li>
-        </ol>
-      </div>
-      <div>
-        <h4>Decisions and why</h4>
-        <ul>
-          <li><strong>Which articles to write and which features to explain.</strong> I decided what the product's users needed to learn.</li>
-          <li><strong>One template.</strong> Readers learn the pattern once and find answers faster.</li>
-          <li><strong>One central access point.</strong> The master documentation sits on a single platform.</li>
-        </ul>
-        <h4>Results</h4>
-        <ul>
-          <li>Visual explanations worked better than reading text.</li>
-          <li>Online help in the UI gave instant guidance.</li>
-        </ul>
-      </div>
-    </div>
-    <h5>UI language and UX writing</h5>
-    <ul>
-      <li><strong>OFSS, banking software.</strong> I worked with the development team to review the vocabulary and language of the text on the UI screens.</li>
-      <li><strong>Alcatel-Lucent, Passive Optical LAN.</strong> I met the product owner to understand the backend process behind each UI component and what each selected attribute triggers. I was the solo writer for 1.5 years, wrote task-based documentation in Confluence and HTML, and ran knowledge-sharing sessions and workshops to understand and document the product. When I moved to IBM, the product owner said I was irreplaceable and that finding my replacement would be very challenging.</li>
-      <li><strong>ServiceNow forms at IBM and Brillio.</strong> I specified field names, attributes, notes, visibility and supporting actions, dependencies on other UI components, and grammar and word usage.</li>
-      <li><strong>Brillio, first project.</strong> With delivery managers, architects and developers, I created reusable, project-specific documentation for client-facing teams, from the template through to organizing the files on SharePoint.</li>
-    </ul>
-    </div>
-  </details>
-
-  <details class="case" id="dash">
-    <summary><span class="t-main"><span class="t-title">Dashboards and asset management</span><span class="t-sub">IBM · Tableau, and Brillio · ServiceNow</span><span class="t-tease">Tableau performance dashboards at IBM, and a decision table cut from 1,000+ rows to 200+ rules at Brillio.</span></span></summary>
-    <div class="case-body">
-
-    <h5>Performance dashboards in Tableau (IBM)</h5>
-    <dl class="glance">
-      <dt>Role</dt><dd>I designed the dashboards as wireframes, and took part in requirement gathering, design review, UAT, sign-off and adoption.</dd>
-      <dt>Problem</dt><dd>Clients wanted to monitor the performance of their infrastructure components, or have the IBM support team monitor them.</dd>
-      <dt>Result</dt><dd class="res">Users saw performance, health and utilization in near real time, fixed issues before they grew, and shared Excel reports with stakeholders.</dd>
-    </dl>
-    <h4>Decisions</h4>
-    <ul>
-      <li>Which data to show, and which chart type suits it: heat maps, bar and column charts, and lists.</li>
-      <li>Which columns to show when data appears as a table.</li>
-      <li>How often the data refreshes.</li>
-      <li>An option to download the detailed report as an Excel file, and the column headings of that file.</li>
-    </ul>
-    <div class="fig" role="img" aria-label="Wireframe of an infrastructure monitoring dashboard: a heat map of component health, a bar chart of utilization by component, a list of components that need attention, and a download as Excel button.">
-      <svg viewBox="0 0 760 352" aria-hidden="true">
-        <text class="sv-title" x="24" y="30">Wireframe of the infrastructure monitoring dashboard</text>
-        <text class="sv-q" x="24" y="50">Redrawn with sample data. Data refreshes at a set interval.</text>
-        <rect class="sv-edge" x="24" y="62" width="712" height="36" rx="8"/>
-        <text class="sv-t sv-b" x="40" y="85">Health, performance and utilization</text>
-        <rect class="sv-acc" x="580" y="68" width="140" height="24" rx="6"/>
-        <text class="sv-s" x="650" y="84" text-anchor="middle">Download as Excel</text>
-
-        <rect class="sv-edge" x="24" y="108" width="260" height="220" rx="8"/>
-        <text class="sv-t sv-b" x="40" y="132">Health by component</text>
-        <rect class="cg" x="40" y="148" width="36" height="28" rx="4"/><rect class="cg" x="84" y="148" width="36" height="28" rx="4"/><rect class="cg" x="128" y="148" width="36" height="28" rx="4"/><rect class="cw" x="172" y="148" width="36" height="28" rx="4"/><rect class="cg" x="216" y="148" width="36" height="28" rx="4"/>
-        <rect class="cg" x="40" y="184" width="36" height="28" rx="4"/><rect class="cg" x="84" y="184" width="36" height="28" rx="4"/><rect class="cc" x="128" y="184" width="36" height="28" rx="4"/><rect class="cg" x="172" y="184" width="36" height="28" rx="4"/><rect class="cg" x="216" y="184" width="36" height="28" rx="4"/>
-        <rect class="cg" x="40" y="220" width="36" height="28" rx="4"/><rect class="cw" x="84" y="220" width="36" height="28" rx="4"/><rect class="cg" x="128" y="220" width="36" height="28" rx="4"/><rect class="cg" x="172" y="220" width="36" height="28" rx="4"/><rect class="cg" x="216" y="220" width="36" height="28" rx="4"/>
-        <rect class="cg" x="40" y="256" width="36" height="28" rx="4"/><rect class="cg" x="84" y="256" width="36" height="28" rx="4"/><rect class="cg" x="128" y="256" width="36" height="28" rx="4"/><rect class="cg" x="172" y="256" width="36" height="28" rx="4"/><rect class="cw" x="216" y="256" width="36" height="28" rx="4"/>
-        <rect class="cg" x="40" y="298" width="10" height="10" rx="2"/><text class="sv-q" x="56" y="307">Healthy</text>
-        <rect class="cw" x="118" y="298" width="10" height="10" rx="2"/><text class="sv-q" x="134" y="307">Warning</text>
-        <rect class="cc" x="196" y="298" width="10" height="10" rx="2"/><text class="sv-q" x="212" y="307">Critical</text>
-
-        <rect class="sv-edge" x="300" y="108" width="220" height="220" rx="8"/>
-        <text class="sv-t sv-b" x="316" y="132">Utilization by component</text>
-        <text class="sv-s" x="316" y="168">Component A</text><rect class="bar" x="396" y="156" width="96" height="16" rx="4"/>
-        <text class="sv-s" x="316" y="204">Component B</text><rect class="bar" x="396" y="192" width="64" height="16" rx="4"/>
-        <text class="sv-s" x="316" y="240">Component C</text><rect class="bar" x="396" y="228" width="80" height="16" rx="4"/>
-        <text class="sv-s" x="316" y="276">Component D</text><rect class="bar" x="396" y="264" width="40" height="16" rx="4"/>
-
-        <rect class="sv-edge" x="536" y="108" width="200" height="220" rx="8"/>
-        <text class="sv-t sv-b" x="552" y="132">Needs attention</text>
-        <circle class="cc" cx="558" cy="164" r="5"/><text class="sv-s" x="572" y="168">Component C</text><text class="sv-q" x="572" y="184">Critical</text>
-        <circle class="cw" cx="558" cy="208" r="5"/><text class="sv-s" x="572" y="212">Component B</text><text class="sv-q" x="572" y="228">Warning</text>
-        <circle class="cw" cx="558" cy="252" r="5"/><text class="sv-s" x="572" y="256">Component D</text><text class="sv-q" x="572" y="272">Warning</text>
-      </svg>
-    </div>
-    <p class="figcap">Illustration with sample data, not the original dashboard.</p>
-
-    <h5>Hardware asset management on ServiceNow (Brillio)</h5>
-    <dl class="glance">
-      <dt>Role</dt><dd>Brillio's product owner. I got the design signed off with the client's product owner, designed the flow and UI, and wrote the user stories.</dd>
-      <dt>Problem</dt><dd>A leading US investment bank wanted its hardware asset management in the ServiceNow ITAM module, with several teams as stakeholders.</dd>
-      <dt>Result</dt><dd class="res">A decision table cut from 1,000+ rows to 200+ rules. This was outside my role: I volunteered so end users could change it easily after adoption.</dd>
-    </dl>
-    <div class="cols">
-      <div>
-        <h4>What the user stories covered</h4>
-        <ol>
-          <li>Field names.</li>
-          <li>Attributes and categories.</li>
-          <li>How the data is handled in the backend.</li>
-          <li>Attributes that change with the role or type chosen.</li>
-          <li>Role-based dashboards with near real-time data.</li>
-          <li>Automatic task ownership, using a ServiceNow decision table to set the assignment group.</li>
-        </ol>
-        <p>I also designed the integration of ServiceNow with third-party tools to update shipment and approval status.</p>
-      </div>
-      <div>
-        <h4>The decision table</h4>
-        <p class="quote"><strong>Beyond my role.</strong> This was not part of my assigned responsibilities. I took it on because I wanted end users to find the table easy to modify and use after adoption.</p>
-        <p>The architect suggested a separate decision condition for each task, with all its filter conditions. That produced a table of 1,000+ rows that was slow and tedious to maintain and prone to errors. Using the logical thinking from my mathematics background, I created one rule wherever tasks shared a filter condition, instead of repeating it. The table came down to 200+ rules, and later updates became quick and simple.</p>
-        <h4>Handling change requests</h4>
-        <p>I had users and stakeholders review the role-based dashboard design. When they asked for changes, I did not agree at once. I asked why the change was needed, what value it added and whether it was feasible, and went ahead only when all three had positive answers.</p>
-      </div>
-    </div>
-    <p>I checked the feasibility of my design with Brillio's architects, groomed stories with the developers and QA team, helped QA write test cases, and helped the project manager, delivery manager and scrum master prioritize tasks. I also trained the communication team to create, manage and publish knowledge articles on ServiceNow.</p>
-    </div>
-  </details>
-
-  <details class="case" id="vanllo">
-    <summary><span class="t-main"><span class="t-title">Learning design for adult language learners</span><span class="t-sub">VANLLO coaching center · Spoken English and Kannada</span><span class="t-tease">A curriculum and assessments for adult learners, grouped by level and matched to their goals.</span></span></summary>
-    <div class="case-body">
-    <dl class="glance">
-      <dt>Role</dt><dd>Curriculum and assessment designer, and instructor. This is the project I care about most.</dd>
-      <dt>Problem</dt><dd>Learners differ in skill, background and interest, so a single curriculum would suit few of them.</dd>
-      <dt>Result</dt><dd class="res">Learners are grouped by level and follow plans matched to their goals. The stage-end assessments are designed but not yet in use.</dd>
-    </dl>
-    <div class="cols">
-      <div>
-        <h4>What I did</h4>
-        <ol>
-          <li>Designed an initial assessment with 6 to 7 KPIs.</li>
-          <li>Used the results to place learners in level batches by proficiency.</li>
-          <li>Built a customized study plan from each learner's skill, background and interest.</li>
-          <li>Introduced role-based sessions in both languages. Each session takes one daily-routine activity and teaches the keywords for it.</li>
-          <li>Designed an assessment to run after each stage.</li>
-          <li>Adjusted the curriculum for the next stage after each assessment: more coaching where a learner needed it on a topic, and a faster pace where they had already learned a topic well on their own.</li>
-        </ol>
-      </div>
-      <div>
-        <h4>Example: a medical student</h4>
-        <p>The student wanted to learn to speak the local language, so I shaped the curriculum around the steps of the diagnosis process:</p>
-        <ol>
-          <li>Greetings</li>
-          <li>The patient's complaint</li>
-          <li>The doctor's examination</li>
-          <li>Diagnosis</li>
-          <li>Treatment</li>
-        </ol>
-      </div>
-    </div>
-    </div>
-  </details>
-
-  <details class="case" id="figma">
-    <summary><span class="t-main"><span class="t-title">Figma infographics and a training video</span><span class="t-sub">Oracle · infographics R&amp;D group</span><span class="t-tease">A step-by-step training video that teaches teams to customize reusable infographics.</span></span></summary>
-    <div class="case-body">
-    <dl class="glance">
-      <dt>Role</dt><dd>I created a couple of the infographics and made the training video.</dd>
-      <dt>Goal</dt><dd>Teach other teams to access the reusable infographics and customize them for their own documents.</dd>
-      <dt>Result</dt><dd class="res">Teams got a step-by-step guide to the prerequisites for creating infographics with Figma.</dd>
-    </dl>
-    <p>The video shows how to open Figma, search for a folder or create one, and open or create an image. I scripted it so it explains the process simply and in order, and chose Camtasia for its professional video features. The video shows the Oracle logo, so I share it privately on request.</p>
-    </div>
-  </details>
-</section>
-
-<section id="approach">
-<details class="case">
-    <summary><span class="t-main"><span class="t-title">How I design and work</span><span class="t-tease">Six design principles, and how I work with distributed teams, asynchronous stakeholders and feedback.</span></span></summary>
-    <div class="case-body">
-  <p class="prose">A product is easier to adopt when each person sees only what matters for their role, in a form they can use at once.</p>
-  <div class="grid2" style="margin-bottom:32px">
-    <div class="card"><h3>Simple, yet informative</h3><p>Say what the user needs and nothing more, in plain language and consistent field names.</p></div>
-    <div class="card"><h3>Role-based</h3><p>Show only the information relevant to the user's role, and adapt the shared common content for each role.</p></div>
-    <div class="card"><h3>Interactive and visual</h3><p>Short visual media, process flows and in-product help give instant guidance and are easier to take in than long text.</p></div>
-    <div class="card"><h3>Easy to find</h3><p>Standard templates, categories named in the users' own terms and one central access point, so no one opens many links to find an answer.</p></div>
-    <div class="card"><h3>Learning that adapts</h3><p>An assessment is an input to the plan. When it shows a learner needs more coaching on a topic, or has already mastered one, I change the next stage of the curriculum.</p></div>
-    <div class="card"><h3>Built to be used</h3><p>Training and standard templates let the teams who own the content create, manage and publish it themselves after launch.</p></div>
-  </div>
-  <div class="grid2">
-    <div class="card"><h3>Distributed teams</h3><p>At Oracle, in a six-month assignment, I worked with teams in the US, Poland, the UK and India. On the Alcatel-Lucent R&amp;D project the teams were in Belgium, the US, Australia and India.</p></div>
-    <div class="card"><h3>Asynchronous stakeholders</h3><p>On the IBM and Brillio projects I met each team individually, discussed my draft solution with each of them individually, and held a combined review only when the final draft was about 80% ready.</p></div>
-    <div class="card"><h3>Feedback as input</h3><p>At Alcatel-Lucent the product owner rejected my first draft, even though it met the company's writing standard. I went back to him, understood what he expected, was open about what I did not yet know, and asked him to coach me. A month later my second draft met about 70% of the requirements. I stayed on the project for 1.5 years.</p></div>
-    <div class="card"><h3>Vetting change requests</h3><p>I ask why a change is needed, what value it adds and whether it is feasible, and go ahead only when the answers are positive.</p></div>
-    <div class="card"><h3>Growing on the job</h3><p>At Brillio, a senior developer who was leaving for good told me he was proud to have seen me grow from someone confused about how ServiceNow works to someone who could confidently design processes on it in a short time.</p></div>
-  </div>
-    </div>
-</details>
+<section class="hero" id="home" style="border:0">
+ <div>
+  <div class="eyebrow">Product experience · Information architecture · Business analysis</div>
+  <h1>Transforming complex processes and documentation easier to understand, navigate and use.</h1>
+  <p class="lead">Bringing together analytical thinking, product understanding, information design and user-centric problem-solving.</p>
+  <p>A journey of continuous learning and evolving capabilities — from Mathematics and Technical Writing to Information Architecture, Business Analysis, Product Thinking and Learning Experience Design.</p>
+  <a class="btn primary" href="#about">Explore my journey</a><a class="btn secondary" href="#work">Explore selected work</a>
+ </div>
+ <aside class="panel">
+  <strong>A connected way of thinking</strong>
+  <p>Understand the problem. Structure the information. Design the process. Make the experience clearer for the people using it.</p>
+  <p class="small">A multidisciplinary perspective shaped by work across technology, documentation, product processes and learning.</p>
+ </aside>
 </section>
 
 <section id="about">
-<details class="case">
-    <summary><span class="t-main"><span class="t-title">Background and tools</span><span class="t-tease">From mathematics editor to technical writer, business analyst and product owner, and the tools I have used.</span></span></summary>
-    <div class="case-body">
-  <div class="prose">
-    <p>I started with a master's degree in Mathematics and worked as an editor of mathematics textbooks and solution books at MacMillan. There I was introduced to publishing and printing, and I edited research articles related to medical and social awareness. I wanted to use those research and editing skills in software, so I took a technical writing course and became a technical writer for software products in 2008.</p>
-    <p>Since then I have created technical documentation, knowledge bases and knowledge websites for civil engineering, banking software, telecommunications, infrastructure, ServiceNow and chatbots, mostly as part of R&amp;D teams. My curiosity about new products, and my wish to make them simple to use, took me into business analysis and knowledge transformation. After a career break I designed the curriculum and assessment for a coaching center, which applies the same approach to learning.</p>
+ <div class="head"><div class="eyebrow">01 / About & professional experience</div><h2>A career shaped by curiosity and continuous learning.</h2></div>
+ <div class="about-grid">
+  <div>
+   <p>My professional journey began with a love for Mathematics. After completing my Master's in Mathematics, I started my career as an editor of mathematical textbooks and solution books at Macmillan. This introduced me to publishing, research, editing and the importance of presenting information accurately and effectively.</p>
+   <p>My curiosity gradually led me towards the software industry, where I found an opportunity to combine research, analytical thinking and knowledge sharing through Technical Writing.</p>
+   <p>Since 2008, I have worked across diverse technology domains, including banking software, telecommunications, civil engineering, infrastructure, ServiceNow and chatbot solutions. Much of my work has involved collaborating with Research and Development, Product, Engineering and QA teams to understand complex products, processes and technologies and translate them into structured, accessible and user-friendly experiences.</p>
   </div>
-  <p class="label" style="margin:24px 0 10px">Tools I have used</p>
-  <ul class="chips">
-    <li>Markdown and GitHub <small>IBM</small></li>
-    <li>Confluence and HTML <small>Alcatel-Lucent</small></li>
-    <li>Oxygen XML <small>Oracle</small></li>
-    <li>SharePoint <small>Brillio</small></li>
-    <li>Figma and Camtasia <small>Oracle</small></li>
-    <li>ServiceNow <small>IBM, Brillio</small></li>
-    <li>Tableau <small>IBM</small></li>
-  </ul>
-    </div>
-</details>
+  <div>
+   <p>Over time, my interests and responsibilities expanded beyond documentation into information architecture, knowledge transformation, process design, UI/UX, dashboards and Business Analysis.</p>
+   <p>Some of my most rewarding work has involved simplifying complex processes, automating repetitive activities, designing intuitive interfaces and creating structured knowledge experiences that help users accomplish their objectives with less effort.</p>
+   <p>Today, I bring together analytical thinking, product understanding, information design and user-centric problem-solving to make complex systems easier to understand, navigate and use.</p>
+   <div class="note"><b>Experience across disciplines</b><br>Technical writing · Information architecture · Business analysis · Product thinking · UX and content design · Data visualization · Learning experience design</div>
+  </div>
+ </div>
+ <h3 style="margin-top:30px">Professional experience</h3>
+ <div class="timeline">
+  <div class="timeline-item"><b>Brillio</b>Oct 2022 – Oct 2026</div>
+  <div class="timeline-item"><b>Oracle India</b>Jan 2022 – Aug 2022</div>
+  <div class="timeline-item"><b>IBM / Kyndryl</b>Oct 2016 – Jan 2022</div>
+  <div class="timeline-item"><b>Alcatel-Lucent</b>2013 – 2016</div>
+  <div class="timeline-item"><b>Oracle Financial Services Software</b>2010 – 2013</div>
+  <div class="timeline-item"><b>Macmillan India</b>2001 – 2008</div>
+  <div class="timeline-item"><b>Cranes Software</b>2008 – 2010</div>
+ </div>
 </section>
 
-<section id="evidence">
-  <div class="sec-head"><h2>Evidence</h2><span class="label">On request</span></div>
-  <p class="prose">Work I did for my employers is confidential, so I show it as redrawn versions with sample data and share the rest on request.</p>
-  <div class="tablewrap">
-    <table>
-      <thead><tr><th>Material</th><th>How I share it</th></tr></thead>
-      <tbody>
-        <tr><td>Employer documents, wireframes and dashboards</td><td>Redrawn with sample data, as on this page</td></tr>
-        <tr><td>VANLLO curriculum and study material</td><td>Google Drive access on request</td></tr>
-        <tr><td>Clinical Kannada programme (25 classes)</td><td>Summary and samples in the appendix, full document on request</td></tr>
-        <tr><td>Figma training video (Oracle)</td><td>Privately on request</td></tr>
-      </tbody>
-    </table>
+<section id="work">
+ <div class="head"><div class="eyebrow">Selected work / six connected perspectives</div><h2>Where the work comes together</h2><p class="lead">Explore selected projects and contributions across visualization, business analysis, information architecture, UX and learning design. Open each area to read more.</p></div>
+ <div class="tiles">
+
+ <details class="tile">
+  <summary><span><span class="tile-num">02 / DESIGN & VISUALIZATION</span><span class="tile-title">Infrastructure Monitoring & Performance Dashboards</span><span class="tile-sub">IBM · Tableau · Dashboard architecture and data visualization</span></span></summary>
+  <div class="tile-body">
+   <div class="case">
+    <p class="case-kicker">Project overview</p>
+    <h3>Making infrastructure health and performance easier to monitor</h3>
+    <p>Teams were developing solutions to make infrastructure setup projects easier to manage. Clients also needed visibility into the performance, health and utilization of infrastructure components. Tableau dashboards were developed to support this monitoring.</p>
+    <h4>My role</h4>
+    <p>I worked on dashboard architecture and wireframes over approximately two to three years, contributing to requirements gathering, design reviews, UAT, sign-off and adoption.</p>
+    <h4>Design approach and decisions</h4>
+    <ul>
+     <li>Designed dashboards to provide an overall view of infrastructure, with the ability to filter and focus on an individual component.</li>
+     <li>Determined which data points should be represented and how they should be presented.</li>
+     <li>Selected appropriate visual formats, including heat maps, bar and column charts, and lists.</li>
+     <li>Defined visible table columns, refresh intervals and the option to download reports in Excel.</li>
+     <li>Considered report column headings and the usefulness of exported information for stakeholders.</li>
+    </ul>
+    <h4>Outcome</h4>
+    <p>The dashboards supported near-real-time monitoring of infrastructure components and helped teams respond proactively to issues. Excel reports could also be shared with stakeholders for further review.</p>
+    <p class="small">The original project screenshots are not available. Any future visual examples will be illustrative recreations, not representations of historical IBM dashboard screens.</p>
+   </div>
   </div>
+ </details>
+
+ <details class="tile">
+  <summary><span><span class="tile-num">03 / BUSINESS ANALYSIS & PRODUCT THINKING</span><span class="tile-title">Turning complex requirements into workable processes</span><span class="tile-sub">IBM infrastructure process integration · Brillio ServiceNow HAM</span></span></summary>
+  <div class="tile-body">
+   <div class="case">
+    <p class="case-kicker">Case study 01 · IBM / Kyndryl</p>
+    <h3>Infrastructure Setup Process Integration</h3>
+    <p><b>Bringing ten independent team processes together through a phased Agile implementation.</b></p>
+    <h4>Challenge</h4>
+    <p>Ten teams had their own infrastructure setup processes and tracked activities through email. The lack of a common workflow made coordination and visibility difficult.</p>
+    <h4>My contribution</h4>
+    <ul>
+     <li>Met each team separately and documented its AS-IS process.</li>
+     <li>Identified common integration stages, dependencies and process variations.</li>
+     <li>Designed a consolidated process and reviewed it with the teams.</li>
+     <li>Supported implementation in phases using an Agile approach.</li>
+     <li>Created user stories and detailed acceptance criteria, and worked with Developers and QA during backlog grooming.</li>
+     <li>Supported test-case creation and UAT, created ServiceNow Knowledge Base content, and checked CMDB data daily.</li>
+    </ul>
+    <h4>Outcome</h4>
+    <p>Ten independent processes were brought into a consolidated ServiceNow workflow, with the CMDB serving as the single source of truth. The improvements and automation contributed to an approximately <span class="metric">50% reduction in overall infrastructure setup process time</span>, alongside better visibility and less reliance on email coordination.</p>
+   </div>
+   <div class="case">
+    <p class="case-kicker">Case study 02 · Brillio</p>
+    <h3>Hardware Asset Management — ServiceNow Implementation</h3>
+    <p><b>Designing an integrated ServiceNow experience for a leading US investment bank.</b></p>
+    <h4>My contribution</h4>
+    <p>I worked closely with the client Product Owner, Architects, Developers, QA, Project Manager, Delivery Managers and Scrum Master on the end-to-end Hardware Asset Management implementation.</p>
+    <ul>
+     <li>Gathered and clarified requirements and translated them into user stories and acceptance criteria.</li>
+     <li>Reviewed and signed off designs with the Product Owner.</li>
+     <li>Designed process flows and portal forms, including field names, attributes, categories, conditional visibility and backend handling considerations.</li>
+     <li>Discussed feasibility and implementation considerations with Architects.</li>
+     <li>Participated in backlog grooming, test-case discussions and UAT.</li>
+     <li>Contributed to knowledge-base content and trained the communication team on ServiceNow Knowledge.</li>
+    </ul>
+    <h4>Process automation and integration</h4>
+    <ul>
+     <li>Used Decision Tables to automate assignment-group determination.</li>
+     <li>Identified common conditions and restructured decision logic, reducing more than 1,000 decision rules to just over 200.</li>
+     <li>Worked on third-party integrations for shipment and approval updates.</li>
+     <li>Supported role-based dashboards providing near-real-time visibility into task status and key attributes.</li>
+    </ul>
+    <h4>Outcome</h4>
+    <p>The solution supported more accurate asset tracking, timely updates to key attributes, role-relevant visibility and reduced manual effort in assignment, tracking and status updates. The work also strengthened alignment between business requirements and technical implementation.</p>
+   </div>
+  </div>
+ </details>
+
+ <details class="tile">
+  <summary><span><span class="tile-num">04 / INFORMATION ARCHITECTURE</span><span class="tile-title">Structuring knowledge for discovery and use</span><span class="tile-sub">Documentation, knowledge bases, portals and navigation</span></span></summary>
+  <div class="tile-body">
+   <div class="case">
+    <h3>Making complex information easier to find, understand and use</h3>
+    <p>Across my roles, I have worked with complex products, technical information and large volumes of documentation. A recurring part of my work has been to bring structure to this information so that users can navigate it with greater clarity and less effort.</p>
+    <h4>Areas of contribution</h4>
+    <ul>
+     <li><b>Product-aligned information structures:</b> Organising documentation around product hierarchy, features, modules and functional areas.</li>
+     <li><b>Consistent documentation patterns:</b> Developing and using standard templates, content patterns and reusable structures.</li>
+     <li><b>Discoverability:</b> Organising content by topics, user roles and relevant categories, supported by indexes, master pages and document links.</li>
+     <li><b>Connected information:</b> Creating navigation paths between guides, references, knowledge articles and supporting resources.</li>
+     <li><b>Visual and contextual guidance:</b> Incorporating illustrations, process flows and short videos where they help explain complex information.</li>
+     <li><b>Knowledge platforms:</b> Working with product documentation systems, Confluence, ServiceNow Knowledge and SharePoint.</li>
+    </ul>
+    <h4>Selected experience</h4>
+    <p><b>OFSS:</b> Worked on structured product documentation and created master pages and document links to help users navigate related content.</p>
+    <p><b>Alcatel-Lucent:</b> Worked with technical product information, focusing on clarity, consistency and organisation for effective use.</p>
+    <p><b>IBM / Kyndryl:</b> Worked across technical and infrastructure-related information, helping structure content and supporting material for different audiences.</p>
+    <p><b>Brillio:</b> Contributed to knowledge content and information organisation to support users working with ServiceNow processes and solutions.</p>
+    <h4>My perspective</h4>
+    <p>Information Architecture is not just about organising documents. It is about understanding what people need to know, how different pieces of information relate to one another, and how users should move through that information to accomplish an objective.</p>
+    <p><b>The right information, for the right person, in the right context.</b></p>
+   </div>
+  </div>
+ </details>
+
+ <details class="tile">
+  <summary><span><span class="tile-num">05 / UX & CONTENT DESIGN</span><span class="tile-title">Making interfaces clearer and easier to use</span><span class="tile-sub">Interface content · ServiceNow forms · Visual communication</span></span></summary>
+  <div class="tile-body">
+   <div class="case">
+    <h3>Connecting interface language, process and interaction</h3>
+    <p>My experience in UX and Content Design has developed through working closely with product, engineering, QA and business teams. Across different technology domains, I have contributed to the design and review of user interfaces, forms, field-level content and supporting instructions.</p>
+    <h4>Interface wording and content</h4>
+    <ul>
+     <li>Reviewed field names, labels, descriptions, instructions and supporting messages.</li>
+     <li>Improved grammar, terminology and consistency across interface elements.</li>
+     <li>Considered whether labels and instructions communicated the purpose of a field or action clearly.</li>
+     <li>Reviewed content in the context of the user's task rather than treating each field as an isolated element.</li>
+    </ul>
+    <h4>Form and interaction design</h4>
+    <ul>
+     <li>Designed ServiceNow portal forms and defined the information users needed to provide.</li>
+     <li>Identified appropriate field names, attributes and categories.</li>
+     <li>Defined conditional field visibility and dependencies based on user selections and process requirements.</li>
+     <li>Worked with Architects and Developers to understand feasibility and backend handling.</li>
+     <li>Reviewed how fields, actions and supporting information worked together to guide users through a process.</li>
+    </ul>
+    <h4>Visual communication and reusable content</h4>
+    <p>At Oracle, I worked with the Infodev Graphics R&amp;D team on reusable infographics for product documentation. This included creating a couple of infographics and developing a training video to demonstrate aspects of working with Figma, such as accessing the platform, navigating folders, and finding or creating images.</p>
+    <p>This work involved planning the training flow, preparing the script and selecting Camtasia as the video creation tool.</p>
+    <h4>My perspective</h4>
+    <p>Every label, field, instruction and interaction contributes to the user's experience. Good UX content should not merely describe an interface element; it should help the user understand what to do and move forward with confidence.</p>
+   </div>
+  </div>
+ </details>
+
+ <details class="tile">
+  <summary><span><span class="tile-num">06 / LEARNING EXPERIENCE DESIGN</span><span class="tile-title">Designing learning journeys around the learner</span><span class="tile-sub">VANLLO · Personalised learning · Curriculum and assessment design</span></span></summary>
+  <div class="tile-body">
+   <div class="case">
+    <p class="case-kicker">Independent initiative · VANLLO</p>
+    <h3>Learning journeys that make progress visible</h3>
+    <p>Learning Experience Design brings together several areas that have shaped my professional journey: Mathematics, teaching and publishing, structured content, information architecture, assessment and user-centric thinking.</p>
+    <p>Through VANLLO, my independent coaching initiative, I have been applying these capabilities to design learning experiences that consider the learner's current proficiency, individual needs and desired progress.</p>
+    <div class="note"><b>VANLLO's promise</b><br>Every student has a visible learning journey, and every parent can see the progress.</div>
+    <h4>Understanding the learner</h4>
+    <p>The learning journey begins with understanding the learner. The preliminary assessment and intake process consider current proficiency and foundational knowledge, educational background, existing strengths and areas requiring support, learning interests and objectives, communication ability and confidence, and other relevant context.</p>
+    <h4>Designing contextual learning experiences</h4>
+    <p><b>Clinical Kannada — contextual language learning.</b> For a medical student learning Kannada, the learning experience is connected to practical clinical interactions: greeting and welcoming a patient, understanding the patient's complaint, asking relevant questions, communicating during an examination, discussing diagnosis and treatment, and explaining care and follow-up instructions. Vocabulary, useful phrases and role-play activities are designed around these situations.</p>
+    <p><b>Everyday Kannada — practical communication.</b> For adult learners, spoken and written Kannada learning includes common vocabulary, sentence formation, questions, pronouns, numbers and everyday situations. Role-play activities connect language practice to familiar interactions and daily routines.</p>
+    <p><b>Spoken English — progressive skill development.</b> The curriculum is structured to develop foundational vocabulary, phonetics, sentence formation, grammar and practical conversation skills. The learning journey progresses through defined stages, with opportunities to practise and demonstrate proficiency before moving forward.</p>
+    <h4>Assessment and visible progress</h4>
+    <p>Assessment is intended to be part of the learning journey rather than an activity conducted only at the end. The Spoken English framework includes five curriculum stages, progressive levels within the final stage, and eight assessment checkpoints culminating in a final proficiency assessment.</p>
+    <p>Assessment parameters and scoring are designed to capture progress across relevant communication skills and proficiency indicators. Academic assessments and Spoken English assessments are maintained as separate systems because their learning objectives and evaluation criteria differ.</p>
+    <h4>A learning experience that evolves</h4>
+    <p>A learner's needs change as their knowledge, confidence and proficiency develop. The learning experience should evolve accordingly: understand the starting point, identify the current objective, recognise progress and determine the next step.</p>
+    <h4>My perspective</h4>
+    <p>Learning Experience Design is not simply about preparing lessons or creating worksheets. It is about understanding the learner, structuring a meaningful learning path, providing relevant practice and making progress visible.</p>
+    <p>VANLLO is my ongoing effort to put this philosophy into practice — bringing together structured learning, personalised attention and meaningful assessment.</p>
+   </div>
+  </div>
+ </details>
+
+ <details class="tile">
+  <summary><span><span class="tile-num">BEYOND WORK / AUTOMATION & PROCESS IMPROVEMENT</span><span class="tile-title">Finding simpler ways to get work done</span><span class="tile-sub">Process improvement · Repetitive task automation · Documentation migration</span></span></summary>
+  <div class="tile-body">
+   <div class="case">
+    <p class="case-kicker">Case study 01</p>
+    <h3>Repetitive Task Automation</h3>
+    <p>Six resources were spending five working days on monotonous, repetitive tasks — approximately 250 person-hours of manual effort.</p>
+    <h4>My contribution</h4>
+    <p>I identified the repetitive activities and helped bring structure to an approach that could handle them more consistently. My Manager created the script, which was then run on a defined schedule.</p>
+    <h4>Outcome</h4>
+    <p>The activity, which previously involved approximately <span class="metric">250 person-hours</span> of manual effort, was transformed into a scheduled automated process with a reported completion time of approximately <span class="metric">12 hours</span>.</p>
+   </div>
+   <div class="case">
+    <p class="case-kicker">Case study 02</p>
+    <h3>Documentation Migration Automation — Word to FrameMaker</h3>
+    <p>More than 200 Word documents needed to be migrated to the FrameMaker authoring tool.</p>
+    <h4>My contribution</h4>
+    <p>I reviewed and standardised the source Word templates and content, then designed a step-by-step migration process. An intern developer helped create the script used to execute the migration.</p>
+    <h4>Outcome</h4>
+    <p>The migration of <span class="metric">200+ documents</span> was completed in approximately <span class="metric">8–10 hours</span>, compared with an estimated 200 hours of manual effort.</p>
+   </div>
+   <p class="small">These examples distinguish process definition and coordination from script development: the scripts were created by the respective developers, not represented as my own coding work.</p>
+  </div>
+ </details>
+ </div>
 </section>
 
-<section id="appendix">
-<details class="case">
-    <summary><span class="t-main"><span class="t-title">Appendix: Clinical Kannada</span><span class="t-tease">A 25-class spoken Kannada programme for medical professionals, with a summary and two samples.</span></span></summary>
-    <div class="case-body">
-  <p class="prose">A spoken Kannada programme I designed for medical professionals, under my <span class="kn">ಕನ್ನಡ ಕಲಿಯಿರಿ</span> brand. This page shows a summary and two short samples. The full 25-class document is available on request.</p>
-  <dl class="glance">
-    <dt>Audience</dt><dd>Medical professionals who can read and write basic Kannada but need to speak it with patients.</dd>
-    <dt>Format</dt><dd>25 classes, about three to four months at two one-hour classes a week. Spoken only, with no writing or reading exercises.</dd>
-    <dt>Method</dt><dd>Role-play dominant: the tutor plays the patient and the student practises as the doctor. The student keeps a running phrasebook of voice notes or app entries.</dd>
-    <dt>Assessment</dt><dd>A full role-play at class 16 (mid-point) and class 25 (final), scored on rapport, history completeness, fluency and whether the patient felt heard and safe.</dd>
-  </dl>
-  <h3 class="sub-h">Five phases</h3>
-  <div class="tablewrap">
-    <table>
-      <thead><tr><th>Phase</th><th>Classes</th><th>Title</th><th>Key focus</th></tr></thead>
-      <tbody>
-        <tr><td>1</td><td>1 to 3</td><td>Spoken assessment and foundation</td><td>Assess the current spoken level; colloquial versus formal Kannada; politeness markers</td></tr>
-        <tr><td>2</td><td>4 to 9</td><td>Medical vocabulary core</td><td>Body parts, symptom categories, pain descriptors, time references</td></tr>
-        <tr><td>3</td><td>10 to 16</td><td>History taking</td><td>Full history in Kannada: present, past, family, social and drug history; mid-point assessment</td></tr>
-        <tr><td>4</td><td>17 to 20</td><td>Examination and instructions</td><td>Directing patients during a physical exam; reassurance; paediatric consultations</td></tr>
-        <tr><td>5</td><td>21 to 25</td><td>Diagnosis, treatment and follow-up</td><td>Explaining a diagnosis, medication counselling, lifestyle advice, final assessment</td></tr>
-      </tbody>
-    </table>
+<section id="philosophy">
+ <div class="head"><div class="eyebrow">Design philosophy</div><h2>Design for the user's journey, not just their current step.</h2></div>
+ <div class="philosophy-grid">
+  <div><div class="quote">“Don't just design for where the user is today. Design for where the user is going.”</div></div>
+  <div>
+   <p class="lead">Create experiences that adapt to the user's role, respond to changing needs and evolve with their progress.</p>
+   <p>A useful experience should make the right information easier to find, support the task a person is trying to complete, and remain relevant as their knowledge, responsibilities and goals change.</p>
+   <div class="tags"><span class="tag">Role-based relevance</span><span class="tag">Need-based guidance</span><span class="tag">Progress-aware experiences</span></div>
   </div>
-  <h3 class="sub-h">Design decisions</h3>
-  <ul class="prose">
-    <li><strong>One register to speak, two to understand.</strong> Doctors learn to use formal but warm Kannada, and to understand the colloquial forms most patients use.</li>
-    <li><strong>Every class has the same parts.</strong> An objective, vocabulary in three columns (Kannada, pronunciation, meaning), a role-play scenario and homework. Some classes add a cultural note.</li>
-    <li><strong>Care is taught as a clinical skill.</strong> Reassurance and confirmation phrases get their own class, and the assessment asks whether those phrases came naturally.</li>
-    <li><strong>Address forms are part of the content.</strong> For example, amma and appa for older patients are far warmer than a plain "you".</li>
-  </ul>
-  <h3 class="sub-h">Sample 1: two registers (class 2)</h3>
-  <div class="tablewrap">
-    <table>
-      <thead><tr><th>English</th><th>Formal</th><th>Pronunciation</th><th>Colloquial</th><th>Pronunciation</th></tr></thead>
-      <tbody>
-        <tr><td>Are you coming?</td><td class="kn">ಬರುತ್ತೀರಾ?</td><td>Baruttira</td><td class="kn">ಬರ್ತೀರಾ</td><td>Bartira</td></tr>
-        <tr><td>Do you eat?</td><td class="kn">ತಿನ್ನುತ್ತೀರಾ?</td><td>Tinnuttira</td><td class="kn">ತಿಂತೀರಾ</td><td>Tintira</td></tr>
-        <tr><td>Understood?</td><td class="kn">ತಿಳಿಯಿತಾ?</td><td>Tiliyitha</td><td class="kn">ತಿಳೀತಾ</td><td>Tileeta</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <h3 class="sub-h">Sample 2: reassurance and confirmation (class 3)</h3>
-  <div class="tablewrap">
-    <table>
-      <thead><tr><th>Kannada</th><th>Pronunciation</th><th>Meaning</th></tr></thead>
-      <tbody>
-        <tr><td class="kn">ಸರಿ.</td><td>Sari.</td><td>Okay, okay. Shows active listening.</td></tr>
-        <tr><td class="kn">ಹೌದಾ?</td><td>Houdaa?</td><td>Is that so? An empathetic acknowledgement.</td></tr>
-        <tr><td class="kn">ಚಿಂತೆ ಮಾಡಬೇಡಿ.</td><td>Chinte maadabedi.</td><td>Don't worry.</td></tr>
-        <tr><td class="kn">ನಾನು ಸಹಾಯ ಮಾಡ್ತೀನಿ.</td><td>Naanu sahaaya maadtini.</td><td>I will help you.</td></tr>
-        <tr><td class="kn">ಹೆದರಬೇಡಿ, ನಾವು ಇದ್ದೀವಿ.</td><td>Hedarabedi, naavu iddivi.</td><td>Don't be afraid, we are here.</td></tr>
-      </tbody>
-    </table>
-  </div>
-    </div>
-</details>
+ </div>
 </section>
 
 <section id="contact">
-  <div class="sec-head"><h2>Contact</h2><span class="label">Get in touch</span></div>
-  <p class="prose">Write to me to ask for any of the material above.</p>
-  <div class="links">
-    <a class="btn primary" href="mailto:anjanak_0677@yahoo.co.in">anjanak_0677@yahoo.co.in</a>
-    <a class="btn" href="https://www.linkedin.com/in/anjanaanju/">LinkedIn</a>
-  </div>
-  <footer>Illustrations are redrawn with sample data. Names of clients are left out because the work is confidential.</footer>
+ <div class="head"><div class="eyebrow">Get in touch</div><h2>Let's connect.</h2><p class="lead">For conversations about product experience, business analysis, information architecture, UX and content design, or learning experience design.</p></div>
+ <p><b>Email:</b> [Add your professional email]</p>
+ <p><b>LinkedIn:</b> [Add your LinkedIn profile URL]</p>
+ <p><b>Resume:</b> [Add a link to your resume PDF, if you would like to include it]</p>
+ <p class="small">Replace the bracketed contact details before publishing this page.</p>
 </section>
 </main>
-</div>
-<script>
-(function(){
-  var links=[].slice.call(document.querySelectorAll('.toc a'));
-  var ids=links.map(function(a){return a.getAttribute('href').slice(1)});
-  function mark(id){links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+id)})}
-
-  function openFor(id){
-    var el=document.getElementById(id); if(!el)return;
-    var d=el.tagName==='DETAILS'?el:el.querySelector('details'); 
-    if(d)d.open=true;
-  }
-  links.forEach(function(a){a.addEventListener('click',function(){openFor(a.getAttribute('href').slice(1))})});
-  window.addEventListener('hashchange',function(){openFor(location.hash.slice(1))});
-  if(location.hash)openFor(location.hash.slice(1));
-  var all=function(v){[].forEach.call(document.querySelectorAll('details.case'),function(d){d.open=v})};
-  document.getElementById('expandAll').addEventListener('click',function(){all(true)});
-  document.getElementById('collapseAll').addEventListener('click',function(){all(false)});
-  window.addEventListener('beforeprint',function(){all(true)});
-  if(!('IntersectionObserver' in window))return;
-  var io=new IntersectionObserver(function(es){
-    es.forEach(function(e){if(e.isIntersecting)mark(e.target.id)});
-  },{rootMargin:'-20% 0px -70% 0px'});
-  ids.forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el)});
-  mark('top');
-})();
-</script>
+<footer><div class="footer-inner"><span>Portfolio · Slate blue visual direction</span><span>Product experience · Information architecture · Business analysis</span></div></footer>
 </body>
 </html>
