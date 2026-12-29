@@ -21,9 +21,9 @@ header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.96);backdro
 .nav a{text-decoration:none;color:var(--ink);font-size:.88rem}
 .nav a:hover{color:var(--blue)}
 main{max-width:1120px;margin:auto;padding:0 24px}
-.hero{padding:88px 0 78px;display:grid;grid-template-columns:1.45fr .75fr;gap:48px;align-items:center}
+.hero{padding:88px 0 78px;display:grid;grid-template-columns:1.45fr .75fr;gap:30px 48px;align-items:center}.hero-heading{grid-column:1/-1}.hero-heading h1{max-width:none;margin-bottom:8px}.hero-intro{max-width:760px}
 .eyebrow{font-size:.75rem;font-weight:750;letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}
-h1{font-size:clamp(2.6rem,5.5vw,4.8rem);line-height:1.06;letter-spacing:-.045em;color:var(--navy);margin:16px 0 22px;max-width:780px}
+h1{font-size:clamp(calc(2.6rem - 2px),calc(5.5vw - 2px),calc(4.8rem - 2px));line-height:1.06;letter-spacing:-.045em;color:var(--navy);margin:16px 0 22px;max-width:780px}
 h2{font-size:clamp(1.8rem,3vw,2.5rem);line-height:1.2;color:var(--navy);letter-spacing:-.025em;margin:8px 0 16px}
 h3{color:var(--navy);line-height:1.3;margin:0 0 10px}
 p{margin:0 0 15px}
@@ -92,9 +92,11 @@ footer a{color:#fff}
 </header>
 <main>
 <section class="hero" id="home" style="border:0">
- <div>
+ <div class="hero-heading">
   <div class="eyebrow">Product experience · Information architecture · Business analysis</div>
-  <h1>Transforming complex processes and documentation easier to understand, navigate and use.</h1>
+  <h1>Transforming complex processes and documentation into experiences that are easier to understand, navigate and use.</h1>
+ </div>
+ <div class="hero-intro">
   <p class="lead">Bringing together analytical thinking, product understanding, information design and user-centric problem-solving.</p>
   <p>A journey of continuous learning and evolving capabilities — from Mathematics and Technical Writing to Information Architecture, Business Analysis, Product Thinking and Learning Experience Design.</p>
   <a class="btn primary" href="#about">Explore my journey</a><a class="btn secondary" href="#work">Explore selected work</a>
@@ -334,10 +336,10 @@ footer a{color:#fff}
 
 <section id="contact">
  <div class="head"><div class="eyebrow">Get in touch</div><h2>Let's connect.</h2><p class="lead">For conversations about product experience, business analysis, information architecture, UX and content design, or learning experience design.</p></div>
- <p><b>Email:</b> [Add your professional email]</p>
- <p><b>LinkedIn:</b> [Add your LinkedIn profile URL]</p>
+ <p><b>Email:</b> <a href="mailto:anjanak_0677@yahoo.co.in">anjanak_0677@yahoo.co.in</a></p>
+ <p><b>Phone:</b> <a href="tel:+919886056007">+91 98860 56007</a></p>
+ <p><b>LinkedIn:</b> <a href="https://www.linkedin.com/in/anjanaanju/" target="_blank" rel="noopener noreferrer">linkedin.com/in/anjanaanju</a></p>
  <p><b>Resume:</b> [Add a link to your resume PDF, if you would like to include it]</p>
- <p class="small">Replace the bracketed contact details before publishing this page.</p>
 </section>
 </main>
 <footer><div class="footer-inner"><span>Portfolio · Slate blue visual direction</span><span>Product experience · Information architecture · Business analysis</span></div></footer>
